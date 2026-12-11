@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251f">
+<title>NutriTrack বাংলা | Smart Calorie Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f4;--surface:#fff;--surface2:#f0f5f1;--text:#17251f;--muted:#718078;--line:#e3ebe5;--green:#167653;--green2:#0d5d41;--mint:#dff5e9;--orange:#f3a64a;--red:#d85b5b;--shadow:0 12px 35px rgba(22,53,39,.07);--radius:22px}
+body.dark{--bg:#101916;--surface:#18231e;--surface2:#202e27;--text:#edf5ef;--muted:#a3b3a9;--line:#2b3b32;--green:#58c995;--green2:#39aa78;--mint:#203d30;--shadow:0 12px 35px rgba(0,0,0,.18)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',sans-serif;transition:.25s}button,input,select{font:inherit}button{cursor:pointer;border:0} .app{max-width:1200px;margin:auto;padding:0 22px 50px}
+header{background:linear-gradient(120deg,#102c22,#176a4b);color:white;padding:18px 0;position:sticky;top:0;z-index:10;box-shadow:0 8px 25px #09261925}
+.nav{max-width:1200px;padding:0 22px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:24px}.brand h1{font-size:23px;line-height:1;margin:0}.brand small{color:#c6e8d5}.nav-actions{display:flex;gap:9px;align-items:center}.icon-btn,.nav-btn{background:#ffffff18;color:white;border:1px solid #ffffff2a;border-radius:12px;padding:10px 13px}.nav-btn{font-weight:700}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:30px 0 20px}.eyebrow{color:var(--green);font-weight:700;font-size:13px;letter-spacing:.5px}.hero h2{font-size:30px;margin:3px 0 0}.hero p{color:var(--muted);margin:0}.date-control{display:flex;gap:7px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:7px;border-radius:14px}.date-control input{border:0;background:transparent;color:var(--text);padding:5px;outline:none}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:21px}.overview{grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;gap:25px;align-items:center}.ring-wrap{display:grid;place-items:center;position:relative}.ring{width:205px;height:205px;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:12}.ring .track{stroke:var(--surface2)}.ring .value{stroke:var(--green);stroke-linecap:round;stroke-dasharray:565.5;stroke-dashoffset:565.5;transition:stroke-dashoffset .7s}.ring-center{position:absolute;text-align:center}.ring-center strong{font:800 34px 'DM Sans';display:block}.ring-center span{font-size:13px;color:var(--muted)}.overview-info h3{font-size:21px;margin:0}.overview-info>p{margin:3px 0 18px;color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--surface2);padding:13px;border-radius:15px}.stat label{font-size:12px;color:var(--muted)}.stat b{display:block;font:700 22px 'DM Sans';margin-top:3px}.stat small{font-size:11px;color:var(--muted)}.bar-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:17px 0 7px}.bar{height:10px;border-radius:20px;background:var(--surface2);overflow:hidden}.bar i{height:100%;display:block;width:0;background:var(--green);border-radius:20px;transition:.5s}.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px}.section-title h3{font-size:19px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.meal-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.meal-tab{background:var(--surface2);border:1px solid var(--line);padding:10px 4px;border-radius:13px;color:var(--text);font-size:13px}.meal-tab.active{background:var(--green);color:white;border-color:var(--green)}
+.search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:var(--surface2);color:var(--text);outline:none}.search:focus,input:focus,select:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px #16996620}.filters{display:flex;gap:7px;overflow:auto;padding:11px 0}.filter{white-space:nowrap;border-radius:20px;padding:6px 12px;background:var(--surface2);color:var(--muted);font-size:12px}.filter.active{background:var(--mint);color:var(--green);font-weight:700}.food-list{display:grid;gap:8px;max-height:470px;overflow:auto;padding-right:3px}.food{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface);transition:.2s}.food:hover{border-color:var(--green);transform:translateY(-1px)}.food-emoji{width:42px;height:42px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:23px;flex-shrink:0}.food-info{flex:1;min-width:0}.food-info b{display:block;font-size:14px}.food-info small{color:var(--muted);font-size:11px}.food-right{text-align:right}.food-right b{display:block;font:700 14px 'DM Sans'}.add{background:var(--mint);color:var(--green);width:30px;height:30px;border-radius:10px;margin-left:8px;font-size:18px}
+.log-meal{border:1px solid var(--line);border-radius:16px;margin-bottom:11px;overflow:hidden}.log-head{display:flex;justify-content:space-between;padding:12px 15px;background:var(--surface2);font-weight:700}.log-head small{font-weight:500;color:var(--muted)}.log-item{display:flex;align-items:center;gap:9px;padding:12px 14px;border-top:1px solid var(--line)}.log-name{flex:1;min-width:0}.log-name b{display:block;font-size:13px}.log-name small{color:var(--muted);font-size:11px}.qty{display:flex;align-items:center;gap:8px;background:var(--surface2);padding:4px;border-radius:10px}.qty button{background:var(--surface);color:var(--text);width:25px;height:25px;border-radius:7px}.qty span{font:600 12px 'DM Sans';min-width:12px;text-align:center}.subtotal{font:700 12px 'DM Sans';min-width:58px;text-align:right}.delete{background:transparent;color:var(--muted);padding:6px}.delete:hover{color:var(--red)}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);outline:none}.primary{background:var(--green);color:white;padding:11px 15px;border-radius:12px;font-weight:700}.primary:hover{background:var(--green2)}.secondary{background:var(--surface2);color:var(--text);padding:10px 13px;border-radius:11px;font-weight:600}.danger{color:var(--red);background:transparent}.macro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.macro{padding:12px;background:var(--surface2);border-radius:13px}.macro b{font:700 19px 'DM Sans';display:block}.macro small{color:var(--muted);font-size:11px}.macro .mini{height:5px;background:var(--line);border-radius:10px;margin-top:9px;overflow:hidden}.mini i{display:block;height:100%;background:var(--green);width:0}
+.weight-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.weight-chip{background:var(--surface2);padding:7px 10px;border-radius:10px;font-size:12px}.weight-chip button{background:none;color:var(--red);margin-left:5px}.chart{width:100%;height:170px;margin-top:10px}.chart canvas{width:100%;height:100%}.tools{display:flex;gap:8px;flex-wrap:wrap}.hint{color:var(--muted);font-size:12px;line-height:1.6}.toast-wrap{position:fixed;right:18px;bottom:18px;z-index:30;display:grid;gap:8px}.toast{background:#172a21;color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);animation:pop .25s ease;font-size:13px}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;background:#06150fc0;display:none;place-items:center;padding:18px;z-index:50}.modal.show{display:grid}.modal-box{background:var(--surface);color:var(--text);width:min(440px,100%);padding:22px;border-radius:20px;box-shadow:var(--shadow)}.modal-box h3{margin:0 0 14px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 0 0}
+
+/* Premium visual upgrade: motion, glass, ambient gradients and responsive feature cards */
+body{background-image:radial-gradient(ellipse at 8% 12%,rgba(53,177,122,.10),transparent 32%),radial-gradient(ellipse at 92% 32%,rgba(245,174,87,.10),transparent 28%);background-attachment:fixed}
+header{background:linear-gradient(115deg,#102c22 0%,#176a4b 55%,#25936a 100%);background-size:180% 180%;animation:headerShift 12s ease infinite}
+@keyframes headerShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.card{position:relative;overflow:hidden;animation:cardEnter .65s cubic-bezier(.2,.8,.2,1) both}
+.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--green),#f2b45e,transparent);opacity:.0;transition:opacity .25s}
+.card:hover:before{opacity:.9}.card:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(22,53,39,.11)}
+@keyframes cardEnter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.food{animation:foodIn .35s ease both}.food:nth-child(2n){animation-delay:.035s}.food:nth-child(3n){animation-delay:.07s}
+@keyframes foodIn{from{opacity:0;transform:translateX(9px)}to{opacity:1;transform:translateX(0)}}
+.add{transition:transform .2s,background .2s}.add:hover{transform:rotate(90deg) scale(1.12)}
+.primary,.secondary,.nav-btn,.icon-btn,.meal-tab,.filter{transition:transform .2s,filter .2s,background .2s}.primary:active,.secondary:active,.nav-btn:active,.icon-btn:active,.meal-tab:active{transform:scale(.96)}
+.ring .value{filter:drop-shadow(0 0 5px rgba(22,118,83,.35))}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.water-layout{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}.water-visual{display:flex;align-items:center;gap:13px}.water-visual b{display:block;font:800 19px 'DM Sans'}.water-visual small{font-size:11px;color:var(--muted)}
+.water-glass{width:76px;height:100px;border:3px solid #70bde0;border-radius:12px 12px 20px 20px;position:relative;overflow:hidden;background:#e8f7ff;display:grid;place-items:center;box-shadow:inset 0 0 0 4px #ffffff80}.water-glass span{z-index:2;font-size:25px;filter:drop-shadow(0 2px 3px #fff)}.water-fill{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(0deg,#2399d0,#82d5f2);transition:height .65s cubic-bezier(.2,.8,.2,1)}.water-fill:after{content:"";position:absolute;top:-6px;left:-10%;width:120%;height:12px;border-radius:50%;background:#b9edff;animation:wave 2.5s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(12px)}}.water-buttons{display:flex;flex-wrap:wrap;gap:7px}.water-add,.water-remove{padding:8px 11px;border-radius:10px;font-size:12px;font-weight:700}.water-add{background:#e1f5fc;color:#087ca9}.water-remove{background:var(--surface2);color:var(--muted)}.water-goal{margin-top:12px;max-width:190px}.water-goal input{padding:7px 9px!important}
+.streak-number{display:flex;align-items:center;gap:9px;margin:2px 0 4px}.streak-number strong{font:800 42px 'DM Sans';color:#e78b32}.streak-number span{color:var(--muted);font-size:13px}.streak-flame{font-size:30px;animation:flame 1.2s ease-in-out infinite alternate;transform-origin:bottom center}@keyframes flame{to{transform:translateY(-5px) rotate(7deg) scale(1.08)}}
+.achievement-row{display:flex;gap:9px;margin:14px 0}.achievement{width:62px;height:58px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:20px;opacity:.35;filter:grayscale(1);transition:.3s}.achievement.unlocked{opacity:1;filter:none;background:var(--mint);animation:badgePop .5s ease}.achievement small{font-size:10px;color:var(--muted);margin-top:-7px}@keyframes badgePop{50%{transform:scale(1.15)}}.full-width{width:100%}
+.confetti-piece{position:fixed;top:-15px;width:9px;height:14px;z-index:100;pointer-events:none;animation:confettiFall 2.4s linear forwards}@keyframes confettiFall{to{transform:translate3d(var(--drift),105vh,0) rotate(720deg);opacity:0}}
+.toast{animation:toastIn .32s cubic-bezier(.2,.8,.2,1)}@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:800px){.feature-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.water-layout{grid-template-columns:1fr}.water-visual{justify-content:center}.water-controls{text-align:center}.water-buttons{justify-content:center}.water-goal{margin:12px auto 0;text-align:left}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+@media(max-width:800px){.grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr;text-align:center}.overview-info>p{margin-bottom:13px}.ring{width:180px;height:180px}.two{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.hero h2{font-size:25px}}
+@media(max-width:480px){.app{padding:0 13px 35px}.nav{padding:0 13px}.brand h1{font-size:19px}.brand small{font-size:10px}.nav-btn{font-size:12px;padding:9px}.hero{padding-top:22px}.card{padding:16px;border-radius:18px}.stats{gap:6px}.stat{padding:10px 6px}.stat b{font-size:17px}.stat label{font-size:10px}.meal-tabs{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr 1fr}.log-item{gap:5px;padding:10px 8px}.subtotal{min-width:48px}.qty{gap:5px}.date-control input{max-width:130px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <div class="brand"><div class="logo">🥑</div><div><h1>NutriTrack বাংলা</h1><small>Eat smart. Feel better.</small></div></div>
+ <div class="nav-actions"><button class="icon-btn" id="themeBtn" title="থিম পরিবর্তন">☾</button><button class="nav-btn" id="exportBtn">↓ Export</button><button class="icon-btn" id="importBtn" title="Import">↑</button><input type="file" id="importFile" accept="application/json" hidden></div>
+</div></header>
+<div class="app">
+ <div class="hero"><div><div class="eyebrow">YOUR DAILY WELLNESS SPACE</div><h2>আজকের খাবারের হিসাব 🍃</h2><p>ছোট ছোট অভ্যাসেই তৈরি হয় সুস্থ জীবন।</p></div>
+ <div class="date-control"><button class="secondary" id="prevDay">‹</button><input type="date" id="datePicker"><button class="secondary" id="nextDay">›</button><button class="secondary" id="todayBtn">আজ</button></div></div>
+ <main class="grid">
+  <section class="card overview">
+   <div class="ring-wrap"><svg class="ring" viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="90"/><circle class="value" id="ringValue" cx="100" cy="100" r="90"/></svg><div class="ring-center"><strong id="remaining">২০০০</strong><span id="ringCaption">kcal বাকি</span></div></div>
+   <div class="overview-info"><div class="section-title"><h3 id="summaryTitle">দৈনিক সারসংক্ষেপ</h3><span id="goalBadge">Goal: 2000 kcal</span></div><p id="statusText">আজকের খাবার যোগ করে আপনার অগ্রগতি দেখুন।</p>
+    <div class="stats"><div class="stat"><label>দৈনিক লক্ষ্য</label><b id="goalStat">২০০০</b><small>kcal</small></div><div class="stat"><label>খাওয়া হয়েছে</label><b id="eatenStat">০</b><small>kcal</small></div><div class="stat"><label>বাকি / বেশি</label><b id="leftStat">২০০০</b><small>kcal</small></div></div>
+    <div class="bar-head"><span>আজকের অগ্রগতি</span><b id="percentText">০%</b></div><div class="bar"><i id="progressBar"></i></div>
+   </div>
+  </section>
+  <section class="card">
+   <div class="section-title"><h3>🍽️ খাবার যোগ করুন</h3><span>এক ক্লিকেই লগ করুন</span></div>
+   <div class="meal-tabs" id="mealTabs"><button class="meal-tab active" data-meal="breakfast">🌅 সকাল</button><button class="meal-tab" data-meal="lunch">☀️ দুপুর</button><button class="meal-tab" data-meal="snacks">☕ বিকেল</button><button class="meal-tab" data-meal="dinner">🌙 রাত</button></div>
+   <input class="search" id="foodSearch" placeholder="🔎 খাবার খুঁজুন... যেমন ভাত, ডিম, মাছ">
+   <div class="filters" id="filters"><button class="filter active" data-cat="all">সব</button><button class="filter" data-cat="staple">ভাত ও রুটি</button><button class="filter" data-cat="protein">প্রোটিন</button><button class="filter" data-cat="veg">ডাল ও সবজি</button><button class="filter" data-cat="snacks">নাস্তা ও ফল</button></div>
+   <div class="food-list" id="foodList"></div>
+   <p class="hint">ক্যালরি ও ম্যাক্রো আনুমানিক। রান্নার তেল, পরিবেশনের আকার ও উপকরণ অনুযায়ী মান পরিবর্তিত হতে পারে।</p>
+  </section>
+  <section class="card">
+   <div class="section-title"><h3>📋 খাবারের ডায়েরি</h3><button class="danger" id="clearDay">সব মুছুন</button></div>
+   <div id="mealLogs"></div>
+   <div class="tools"><button class="secondary" id="undoBtn" disabled>↶ Undo delete</button><button class="secondary" id="goalBtn">🎯 লক্ষ্য সেট করুন</button></div>
+  </section>
+  <section class="card">
+   <div class="section-title"><h3>⚖️ Macro Tracker</h3><span>প্রোটিন · কার্ব · ফ্যাট</span></div>
+   <div class="macro-grid">
+    <div class="macro"><small>প্রোটিন</small><b id="proteinVal">০g</b><div class="mini"><i id="proteinBar"></i></div></div>
+    <div class="macro"><small>কার্বোহাইড্রেট</small><b id="carbVal">০g</b><div class="mini"><i id="carbBar"></i></div></div>
+    <div class="macro"><small>ফ্যাট</small><b id="fatVal">০g</b><div class="mini"><i id="fatBar"></i></div></div>
+   </div><p class="hint">Macro হিসাব খাবারের গড় পুষ্টিমান থেকে অনুমান করা হয়।</p>
+  </section>
+ </main>
+ <section class="feature-grid">
+  <article class="card hydration-card">
+   <div class="section-title"><h3>💧 Hydration Station</h3><span>পানির হিসাব</span></div>
+   <div class="water-layout">
+    <div class="water-visual"><div class="water-glass"><div class="water-fill" id="waterFill"></div><span>💧</span></div><div><b id="waterCount">০ ml</b><small id="waterPercent">০% সম্পন্ন</small></div></div>
+    <div class="water-controls"><p class="hint">প্রতিদিন পর্যাপ্ত পানি পান করার অভ্যাস গড়ে তুলুন।</p><div class="water-buttons"><button class="water-add" data-water="250">+ ২৫০ ml</button><button class="water-add" data-water="500">+ ৫০০ ml</button><button class="water-remove" id="waterUndo">− ২৫০ ml</button></div><div class="field water-goal"><label>দৈনিক পানির লক্ষ্য (ml)</label><input id="waterGoalInput" type="number" min="500" max="6000" step="250" value="2000"></div></div>
+   </div>
+  </article>
+  <article class="card streak-card">
+   <div class="section-title"><h3>🔥 Consistency Club</h3><span>তোমার ধারাবাহিকতা</span></div>
+   <div class="streak-number"><strong id="streakNumber">০</strong><span>দিনের streak</span><div class="streak-flame">🔥</div></div>
+   <p class="hint" id="streakMessage">প্রতিদিন খাবার লগ করে নিজের অগ্রগতি ধরে রাখুন।</p>
+   <div class="achievement-row"><div class="achievement" id="badge3">🌱<small>৩ দিন</small></div><div class="achievement" id="badge7">⭐<small>৭ দিন</small></div><div class="achievement" id="badge30">🏆<small>৩০ দিন</small></div></div>
+   <button class="secondary full-width" id="tipBtn">✨ আজকের ছোট্ট টিপস দেখুন</button><p class="hint" id="dailyTip"></p>
+  </article>
+ </section>
+ <div class="two">
+  <section class="card"><div class="section-title"><h3>➕ নিজের খাবার তৈরি করুন</h3><span>Custom food</span></div>
+   <form id="customForm" class="form-grid">
+    <div class="field"><label>খাবারের নাম</label><input id="customName" required placeholder="যেমন: চিকেন স্যুপ"></div>
+    <div class="field"><label>পরিবেশন</label><input id="customUnit" value="১ বাটি"></div>
+    <div class="field"><label>ক্যালরি (kcal)</label><input id="customCal" type="number" min="1" max="5000" required placeholder="180"></div>
+    <div class="field"><label>প্রোটিন (g)</label><input id="customProtein" type="number" min="0" value="0"></div>
+    <div class="field"><label>কার্ব (g)</label><input id="customCarb" type="number" min="0" value="0"></div>
+    <div class="field"><label>ফ্যাট (g)</label><input id="customFat" type="number" min="0" value="0"></div>
+    <button class="primary" style="grid-column:1/-1">＋ খাবার যোগ করুন</button>
+   </form>
+  </section>
+  <section class="card"><div class="section-title"><h3>📈 ওজনের অগ্রগতি</h3><span>Weight journal</span></div>
+   <form id="weightForm" class="form-grid"><div class="field"><label>ওজন (কেজি)</label><input type="number" id="weightInput" min="25" max="300" step=".1" placeholder="যেমন 79.5" required></div><div class="field"><label>তারিখ</label><input type="date" id="weightDate" required></div><button class="primary" style="grid-column:1/-1">ওজন সংরক্ষণ করুন</button></form>
+   <div class="chart"><canvas id="weightChart"></canvas></div><div class="weight-list" id="weightList"></div>
+  </section>
+ </div>
+ <div class="two">
+  <section class="card"><div class="section-title"><h3>🧮 ক্যালরি ক্যালকুলেটর</h3><span>BMR / TDEE</span></div>
+   <form id="calcForm" class="form-grid">
+    <div class="field"><label>লিঙ্গ</label><select id="gender"><option value="male">পুরুষ</option><option value="female">নারী</option></select></div>
+    <div class="field"><label>বয়স</label><input type="number" id="age" value="26" min="15" max="100"></div>
+    <div class="field"><label>ওজন (কেজি)</label><input type="number" id="calcWeight" value="80" min="25" max="300" step=".1"></div>
+    <div class="field"><label>উচ্চতা (সেমি)</label><input type="number" id="height" value="170" min="100" max="250"></div>
+    <div class="field" style="grid-column:1/-1"><label>Activity level</label><select id="activity"><option value="1.2">কম চলাফেরা</option><option value="1.375">হালকা সক্রিয়</option><option value="1.55" selected>মাঝারি সক্রিয়</option><option value="1.725">খুব সক্রিয়</option></select></div>
+    <div class="field" style="grid-column:1/-1"><label>লক্ষ্য</label><select id="objective"><option value="0">ওজন ধরে রাখা</option><option value="-400" selected>ধীরে ওজন কমানো (-৪০০)</option><option value="300">ওজন বাড়ানো (+৩০০)</option></select></div>
+    <button class="primary" style="grid-column:1/-1">ক্যালরি হিসাব করুন</button>
+   </form><p class="hint" id="calcResult">আপনার আনুমানিক ক্যালরি প্রয়োজন জানতে তথ্য দিন। এটি সাধারণ অনুমান, চিকিৎসা পরামর্শ নয়।</p>
+  </section>
+  <section class="card"><div class="section-title"><h3>✨ আপনার আজকের ইনসাইট</h3><span>Smart feedback</span></div><div id="insight" class="hint">খাবার যোগ করলে আপনার দৈনিক অগ্রগতি অনুযায়ী পরামর্শ দেখানো হবে।</div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div class="tools"><button class="secondary" id="historyBtn">📅 ৭ দিনের রিপোর্ট</button><button class="secondary" id="resetBtn">ডেটা রিসেট</button></div><p class="hint" id="historyText"></p></section>
+ </div>
+ <footer class="footer">NutriTrack বাংলা · Your personal food journal · তথ্য আপনার ব্রাউজারেই সংরক্ষিত থাকে।</footer>
+</div>
+<div class="toast-wrap" id="toasts"></div>
+<div class="modal" id="modal"><div class="modal-box"><h3 id="modalTitle">লক্ষ্য সেট করুন</h3><div class="field"><label id="modalLabel">দৈনিক ক্যালরি লক্ষ্য (kcal)</label><input id="modalInput" type="number" min="800" max="10000" value="2000"></div><div class="modal-actions"><button class="secondary" id="modalCancel">বাতিল</button><button class="primary" id="modalSave">সংরক্ষণ</button></div></div></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const foods=[
+['ভাত (সাদা)', '১ মাঝারি কাপ',200,'staple','🍚',4,44,0.4],['বাসার মাঝারি প্লেট ভাত','১ প্লেট',300,'staple','🍚',6,66,1],['আটার রুটি','১টি মাঝারি',80,'staple','🫓',3,15,1],['পরোটা','১টি মাঝারি',220,'staple','🥞',5,28,10],['চিকেন বিরিয়ানি','১ মাঝারি প্লেট',650,'staple','🍛',25,75,28],['কাচ্চি বিরিয়ানি','১ প্লেট',750,'staple','🍲',28,82,35],['খিচুড়ি','১ প্লেট',400,'staple','🥘',12,58,12],['সিদ্ধ ডিম','১টি',75,'protein','🥚',6,1,5],['ডিম ভাজি','১টি',110,'protein','🍳',6,1,9],['মুরগির মাংসের ঝোল','১ মাঝারি পিস',180,'protein','🍗',18,2,10],['গরুর মাংস','১ মাঝারি পিস',220,'protein','🥩',20,1,15],['রুই মাছের ঝোল','১ পিস',150,'protein','🐟',17,1,8],['মাছ ভাজা','১ পিস',190,'protein','🐟',18,2,12],['মসুর ডাল','১ মাঝারি বাটি',130,'veg','🍲',8,18,3],['সবজি ভাজি','১ বাটি',100,'veg','🥗',3,12,5],['আলু ভর্তা','১ বাটি',130,'veg','🥔',2,20,5],['ছোলা','১/২ কাপ',135,'veg','🫘',7,22,2],['দুধ চা চিনি সহ','১ কাপ',90,'snacks','☕',3,12,3],['লাল চা চিনি ছাড়া','১ কাপ',5,'snacks','🍵',0,1,0],['মুড়ি','১ কাপ',55,'snacks','🥣',1,12,0],['ঝালমুড়ি','১ বাটি',160,'snacks','🥣',4,28,4],['আপেল','১টি মাঝারি',95,'snacks','🍎',0.5,25,0.3],['কলা','১টি মাঝারি',105,'snacks','🍌',1,27,0.4],['কমলা','১টি',62,'snacks','🍊',1,15,0.2],['সিঙ্গারা','১টি',180,'snacks','🥟',4,22,9],['মিষ্টি','১টি',150,'snacks','🍡',3,30,3],['দুধ','১ গ্লাস',150,'snacks','🥛',8,12,8],['নুডলস','১ বাটি',300,'snacks','🍜',7,42,12]
+].map((a,i)=>({id:'food'+i,name:a[0],unit:a[1],cal:a[2],cat:a[3],icon:a[4],p:a[5],c:a[6],f:a[7]}));
+const meals={breakfast:['🌅','সকালের নাস্তা'],lunch:['☀️','দুপুরের খাবার'],snacks:['☕','বিকেলের নাস্তা'],dinner:['🌙','রাতের খাবার']};
+const KEY='nutritrack_bn_v2';
+let state={goal:2000,logs:{},weights:[],custom:[],theme:'light',water:{},waterGoal:2000};
+let date=localDate(),meal='breakfast',category='all',undoStack=null;
+function localDate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function bn(n){return Number(n||0).toLocaleString('bn-BD',{maximumFractionDigits:1})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('ডেটা সংরক্ষণ করা যায়নি','error')}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');state={...state,...x};if(!state.logs)state.logs={};if(!state.weights)state.weights=[];if(!state.custom)state.custom=[];if(!state.water)state.water={};if(!state.waterGoal)state.waterGoal=2000}catch(e){toast('আগের ডেটা পড়া যায়নি','error')}}
+function toast(msg,type='ok'){let el=document.createElement('div');el.className='toast';el.textContent=(type==='error'?'⚠️ ':'✓ ')+msg;$('#toasts').append(el);setTimeout(()=>el.remove(),2600)}
+function allFoods(){return [...foods,...state.custom]}
+function dayItems(){return state.logs[date]||[]}
+function total(){return dayItems().reduce((s,x)=>s+x.cal*x.qty,0)}
+function macros(){return dayItems().reduce((s,x)=>({p:s.p+x.p*x.qty,c:s.c+x.c*x.qty,f:s.f+x.f*x.qty}),{p:0,c:0,f:0})}
+function addFood(id){let f=allFoods().find(x=>x.id===id);if(!f)return;state.logs[date]??=[];let old=state.logs[date].find(x=>x.foodId===id&&x.meal===meal);if(old)old.qty++;else state.logs[date].push({uid:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),foodId:id,name:f.name,unit:f.unit,cal:f.cal,p:f.p,c:f.c,f:f.f,qty:1,meal});save();render();toast(`${f.name} যোগ হয়েছে`);if(total()>=state.goal&&total()-f.cal<state.goal)celebrateGoal()}
+function renderFoods(){let q=$('#foodSearch').value.trim().toLowerCase();let list=allFoods().filter(f=>(category==='all'||f.cat===category)&&f.name.toLowerCase().includes(q));$('#foodList').innerHTML=list.length?list.map(f=>`<div class="food"><div class="food-emoji">${f.icon||'🍽️'}</div><div class="food-info"><b>${esc(f.name)}</b><small>${esc(f.unit)} · P ${bn(f.p)}g / C ${bn(f.c)}g / F ${bn(f.f)}g</small></div><div class="food-right"><b>${bn(f.cal)}</b><small>kcal</small></div><button class="add" data-add="${esc(f.id)}" aria-label="খাবার যোগ">+</button></div>`).join(''):'<div class="empty">কোনো খাবার পাওয়া যায়নি। নিজের খাবার তৈরি করতে পারেন।</div>'}
+function renderLogs(){let arr=dayItems();$('#mealLogs').innerHTML=Object.entries(meals).map(([key,m])=>{let items=arr.filter(x=>x.meal===key),sum=items.reduce((s,x)=>s+x.cal*x.qty,0);return `<div class="log-meal"><div class="log-head"><span>${m[0]} ${m[1]} <small>(${bn(items.length)} আইটেম)</small></span><span>${bn(sum)} kcal</span></div>${items.length?items.map(x=>`<div class="log-item"><div class="log-name"><b>${esc(x.name)}</b><small>${esc(x.unit)} · ${bn(x.cal)} kcal / পরিবেশন</small></div><div class="qty"><button data-qty="${esc(x.uid)}" data-delta="-1">−</button><span>${bn(x.qty)}</span><button data-qty="${esc(x.uid)}" data-delta="1">+</button></div><div class="subtotal">${bn(x.cal*x.qty)}</div><button class="delete" data-delete="${esc(x.uid)}" title="মুছুন">✕</button></div>`).join(''):'<div class="empty">এই বেলায় এখনো খাবার যোগ করা হয়নি</div>'}</div>`}).join('')}
+function renderDashboard(){let eaten=total(),diff=state.goal-eaten,pct=Math.round(eaten/state.goal*100)||0,ring=$('#ringValue');ring.style.strokeDashoffset=565.5*(1-Math.min(eaten/state.goal,1));ring.style.stroke=diff<0?'#d85b5b':pct>=85?'#e6a23c':'var(--green)';$('#remaining').textContent=bn(Math.abs(diff));$('#ringCaption').textContent=diff<0?'kcal বেশি':'kcal বাকি';$('#goalStat').textContent=bn(state.goal);$('#eatenStat').textContent=bn(eaten);$('#leftStat').textContent=(diff<0?'+':'')+bn(diff);$('#goalBadge').textContent=`Goal: ${state.goal} kcal`;$('#percentText').textContent=bn(pct)+'%';$('#progressBar').style.width=Math.min(pct,100)+'%';$('#progressBar').style.background=diff<0?'#d85b5b':'var(--green)';$('#summaryTitle').textContent=date===localDate()?'আজকের সারসংক্ষেপ':new Date(date+'T12:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});$('#statusText').textContent=diff<0?`লক্ষ্যের চেয়ে ${bn(-diff)} kcal বেশি হয়েছে। পরের খাবারে ভারসাম্য রাখুন।`:pct>=85?'লক্ষ্যের কাছাকাছি। খাবারের পরিমাণ খেয়াল রাখুন।':eaten===0?'খাবার যোগ করে আপনার অগ্রগতি দেখুন।':`আর ${bn(diff)} kcal বাকি। নিয়মিত ও পরিমিত খাবার বেছে নিন।`;let m=macros();[['protein',m.p,100],['carb',m.c,250],['fat',m.f,70]].forEach(([id,v,g])=>{$('#'+id+'Val').textContent=bn(v)+'g';$('#'+id+'Bar').style.width=Math.min(v/g*100,100)+'%'})}
+function renderWeight(){let arr=[...state.weights].sort((a,b)=>a.date.localeCompare(b.date));$('#weightList').innerHTML=arr.slice(-5).reverse().map(w=>`<span class="weight-chip">${new Date(w.date+'T12:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'short'})}: <b>${bn(w.value)} kg</b> <button data-weight-delete="${w.id}">×</button></span>`).join('')||'<span class="hint">এখনো ওজন যোগ করা হয়নি।</span>';drawChart(arr)}
+function drawChart(arr){let canvas=$('#weightChart'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);if(!arr.length){ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.font='13px Hind Siliguri';ctx.fillText('ওজন যোগ করলে এখানে গ্রাফ দেখা যাবে',8,85);return}let vals=arr.map(x=>x.value),min=Math.min(...vals)-1,max=Math.max(...vals)+1;if(min===max){min-=1;max+=1}let px=20,py=15,gw=w-40,gh=h-40;ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--line');ctx.lineWidth=1;for(let i=0;i<4;i++){let y=py+i*gh/3;ctx.beginPath();ctx.moveTo(px,y);ctx.lineTo(w-px,y);ctx.stroke()}let pts=arr.map((x,i)=>({x:px+(arr.length===1?gw/2:i*gw/(arr.length-1)),y:py+(max-x.value)*gh/(max-min)}));ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--green');ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();pts.forEach((p,i)=>{ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--green');ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();if(i===pts.length-1){ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');ctx.font='12px DM Sans';ctx.fillText(arr[i].value+' kg',p.x-15,p.y-10)}})}
+function renderInsight(){let t=total(),m=macros(),txt=t===0?'আজকের খাবার এখনো যোগ করা হয়নি। প্রথম খাবারটি যোগ করে শুরু করুন।':t<state.goal*.5?'আজ এখন পর্যন্ত ক্যালরি তুলনামূলক কম। পর্যাপ্ত ও পুষ্টিকর খাবার খেতে ভুলবেন না।':t<=state.goal?'ভালো অগ্রগতি! প্রতিটি বেলায় প্রোটিন, সবজি ও পরিমিত কার্বোহাইড্রেট রাখার চেষ্টা করুন।':'আজকের লক্ষ্য অতিক্রম হয়েছে। এটি নিয়ে দুশ্চিন্তা না করে পরের দিন স্বাভাবিক রুটিনে ফিরুন।';if(m.p>0)txt+=` আজ আনুমানিক ${bn(m.p)}g প্রোটিন পেয়েছেন।`;$('#insight').textContent=txt}
+function celebrateGoal(){for(let i=0;i<34;i++){let el=document.createElement('i');el.className='confetti-piece';el.style.left=Math.random()*100+'vw';el.style.background=['#20a36b','#f2ad4d','#54b9d5','#d86d83','#9b82d8'][i%5];el.style.setProperty('--drift',(Math.random()*180-90)+'px');el.style.animationDelay=(Math.random()*.45)+'s';document.body.append(el);setTimeout(()=>el.remove(),3000)}toast('🎉 আজকের ক্যালরি লক্ষ্য পূরণ হয়েছে!')}
+function waterAmount(){return Number(state.water[date]||0)}
+function renderWater(){let amount=waterAmount(),goal=Number(state.waterGoal)||2000,pct=Math.round(amount/goal*100);$('#waterCount').textContent=bn(amount)+' ml';$('#waterPercent').textContent=bn(pct)+'% সম্পন্ন';$('#waterFill').style.height=Math.min(pct,100)+'%';$('#waterGoalInput').value=goal}
+function getStreak(){let keys=Object.keys(state.logs).filter(k=>(state.logs[k]||[]).length>0).sort();let count=0,d=new Date(localDate()+'T12:00:00');if(!state.logs[localDate()]?.length)d.setDate(d.getDate()-1);while(true){let k=localDate(d);if((state.logs[k]||[]).length){count++;d.setDate(d.getDate()-1)}else break}return count}
+function renderStreak(){let n=getStreak();$('#streakNumber').textContent=bn(n);$('#streakMessage').textContent=n>=7?'দারুণ! এক সপ্তাহের ধারাবাহিকতা ধরে রেখেছেন। চালিয়ে যান!':n>=3?'চমৎকার শুরু! এই অভ্যাসটি ধরে রাখুন।':n>0?'ভালো শুরু হয়েছে। প্রতিদিন খাবার লগ করার চেষ্টা করুন।':'আজকের খাবার লগ করে আপনার streak শুরু করুন।';[[3,'badge3'],[7,'badge7'],[30,'badge30']].forEach(([v,id])=>$('#'+id).classList.toggle('unlocked',n>=v))}
+function render(){renderFoods();renderLogs();renderDashboard();renderWeight();renderInsight();renderWater();renderStreak();$('#datePicker').value=date;$('#undoBtn').disabled=!undoStack}
+function setMeal(v){meal=v;$$('.meal-tab').forEach(b=>b.classList.toggle('active',b.dataset.meal===v))}
+function shiftDate(n){let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);date=localDate(d);render()}
+function showModal(title,label,value){$('#modalTitle').textContent=title;$('#modalLabel').textContent=label;$('#modalInput').value=value;$('#modal').classList.add('show')}
+$('#modalCancel').onclick=()=>$('#modal').classList.remove('show');$('#goalBtn').onclick=()=>showModal('দৈনিক লক্ষ্য সেট করুন','ক্যালরি লক্ষ্য (kcal)',state.goal);
+$('#modalSave').onclick=()=>{let v=Number($('#modalInput').value);if(!Number.isFinite(v)||v<800||v>10000)return toast('৮০০ থেকে ১০০০০ এর মধ্যে লিখুন','error');state.goal=Math.round(v);save();$('#modal').classList.remove('show');render();toast('নতুন লক্ষ্য সংরক্ষণ হয়েছে')};
+$('#mealTabs').onclick=e=>{let b=e.target.closest('[data-meal]');if(b)setMeal(b.dataset.meal)};
+$('#filters').onclick=e=>{let b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;$$('.filter').forEach(x=>x.classList.toggle('active',x===b));renderFoods()};
+$('#foodSearch').addEventListener('input',renderFoods);
+$('#foodList').onclick=e=>{let b=e.target.closest('[data-add]');if(b)addFood(b.dataset.add)};
+$('#mealLogs').onclick=e=>{let q=e.target.closest('[data-qty]'),d=e.target.closest('[data-delete]');if(q){let x=dayItems().find(i=>i.uid===q.dataset.qty);if(x){x.qty+=Number(q.dataset.delta);if(x.qty<=0)deleteItem(x.uid,false);else{save();render()}}}if(d)deleteItem(d.dataset.delete,true)};
+function deleteItem(uid,allowUndo){let a=state.logs[date]||[],idx=a.findIndex(x=>x.uid===uid);if(idx<0)return;let removed=a.splice(idx,1)[0];if(allowUndo)undoStack={date,item:removed,index:idx};save();render();toast('খাবার মুছে ফেলা হয়েছে')}
+$('#undoBtn').onclick=()=>{if(!undoStack)return;state.logs[undoStack.date]??=[];state.logs[undoStack.date].splice(undoStack.index,0,undoStack.item);undoStack=null;save();render();toast('মুছে ফেলা খাবার ফিরিয়ে আনা হয়েছে')};
+$('#clearDay').onclick=()=>{if(!dayItems().length)return toast('এই দিনের তালিকা খালি');if(confirm('এই দিনের সব খাবার মুছে ফেলবেন?')){let old=dayItems().map(x=>({...x}));state.logs[date]=[];undoStack={date,all:old};save();render();toast('দিনের খাবার মুছে ফেলা হয়েছে')}};
+$('#undoBtn').onclick=()=>{if(!undoStack)return;if(undoStack.all){state.logs[undoStack.date]=undoStack.all}else{state.logs[undoStack.date]??=[];state.logs[undoStack.date].splice(undoStack.index,0,undoStack.item)}undoStack=null;save();render();toast('ডেটা ফিরিয়ে আনা হয়েছে')};
+$('#prevDay').onclick=()=>shiftDate(-1);$('#nextDay').onclick=()=>shiftDate(1);$('#todayBtn').onclick=()=>{date=localDate();render()};$('#datePicker').onchange=e=>{if(e.target.value){date=e.target.value;render()}};
+$('#customForm').onsubmit=e=>{e.preventDefault();let f={id:'custom'+Date.now(),name:$('#customName').value.trim(),unit:$('#customUnit').value.trim()||'১ পরিবেশন',cal:Number($('#customCal').value),p:Number($('#customProtein').value)||0,c:Number($('#customCarb').value)||0,f:Number($('#customFat').value)||0,cat:'snacks',icon:'🍽️'};if(!f.name||f.cal<1)return;state.custom.push(f);save();e.target.reset();$('#customUnit').value='১ বাটি';renderFoods();toast('নিজস্ব খাবার ডেটাবেজে যোগ হয়েছে');};
+$('#weightDate').value=localDate();$('#weightForm').onsubmit=e=>{e.preventDefault();let value=Number($('#weightInput').value),d=$('#weightDate').value;if(value<25||value>300||!d)return toast('সঠিক ওজন ও তারিখ দিন','error');let old=state.weights.find(x=>x.date===d);if(old)old.value=value;else state.weights.push({id:String(Date.now()),date:d,value});save();$('#weightInput').value='';renderWeight();toast('ওজন সংরক্ষণ হয়েছে')};
+$('#weightList').onclick=e=>{let b=e.target.closest('[data-weight-delete]');if(b){state.weights=state.weights.filter(x=>x.id!==b.dataset.weightDelete);save();renderWeight()}};
+$('#calcForm').onsubmit=e=>{e.preventDefault();let age=Number($('#age').value),weight=Number($('#calcWeight').value),height=Number($('#height').value),gender=$('#gender').value,activity=Number($('#activity').value),adjust=Number($('#objective').value);if(age<15||weight<25||height<100)return toast('সঠিক তথ্য দিন','error');let bmr=10*weight+6.25*height-5*age+(gender==='male'?5:-161),tdee=Math.round(bmr*activity),target=Math.max(1200,Math.round((tdee+adjust)/10)*10);$('#calcResult').textContent=`আপনার BMR প্রায় ${bn(Math.round(bmr))} kcal এবং TDEE প্রায় ${bn(tdee)} kcal। নির্বাচিত লক্ষ্য অনুযায়ী দৈনিক লক্ষ্য ${bn(target)} kcal।`;showModal('হিসাব করা লক্ষ্য ব্যবহার করবেন?','প্রস্তাবিত দৈনিক ক্যালরি লক্ষ্য',target)};
+$('#themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.body.classList.toggle('dark',state.theme==='dark');$('#themeBtn').textContent=state.theme==='dark'?'☀':'☾';save();renderWeight()};
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nutritrack-backup-'+date+'.json';a.click();URL.revokeObjectURL(url);toast('Backup ডাউনলোড হয়েছে')};
+$('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!data||typeof data!=='object'||!data.logs)throw Error();if(confirm('Import করলে বর্তমান ডেটা প্রতিস্থাপিত হবে। চালিয়ে যাবেন?')){state={...state,...data};save();document.body.classList.toggle('dark',state.theme==='dark');render();toast('Backup সফলভাবে Import হয়েছে')}}catch(err){toast('সঠিক backup JSON ফাইল নির্বাচন করুন','error')}e.target.value=''};
+$('#historyBtn').onclick=()=>{let days=[];for(let i=6;i>=0;i--){let d=new Date(date+'T12:00:00');d.setDate(d.getDate()-i);let key=localDate(d),sum=(state.logs[key]||[]).reduce((s,x)=>s+x.cal*x.qty,0);days.push(`${d.toLocaleDateString('bn-BD',{day:'numeric',month:'short'})}: ${bn(sum)} kcal`)}$('#historyText').textContent=days.join('  ·  ')};
+$('#resetBtn').onclick=()=>{if(confirm('সব খাবার, ওজন ও সেটিংস মুছে ফেলবেন? এই কাজ ফিরিয়ে আনা যাবে না।')){localStorage.removeItem(KEY);state={goal:2000,logs:{},weights:[],custom:[],theme:'light'};undoStack=null;document.body.classList.remove('dark');render();toast('সব ডেটা রিসেট হয়েছে')}};
+// Hydration tracker and daily wellness extras
+$$('[data-water]').forEach(btn=>btn.addEventListener('click',()=>{state.water[date]=Math.min(10000,waterAmount()+Number(btn.dataset.water));save();renderWater();toast('পানির হিসাব আপডেট হয়েছে 💧')}));
+$('#waterUndo').onclick=()=>{state.water[date]=Math.max(0,waterAmount()-250);save();renderWater();toast('২৫০ ml কমানো হয়েছে')};
+$('#waterGoalInput').onchange=e=>{let v=Number(e.target.value);if(v<500||v>6000){toast('পানির লক্ষ্য ৫০০ থেকে ৬০০০ ml দিন','error');e.target.value=state.waterGoal;return}state.waterGoal=v;save();renderWater();toast('পানির লক্ষ্য সংরক্ষণ হয়েছে')};
+const tips=['প্রতিটি প্রধান খাবারে প্রোটিনের একটি উৎস রাখুন।','খাবারের পরিমাণ বোঝার জন্য একই মাপের প্লেট ব্যবহার করুন।','ধীরে ধীরে খেলে পেট ভরার অনুভূতি বুঝতে সুবিধা হয়।','প্রতিদিন পর্যাপ্ত পানি পান করার কথা মনে রাখুন।','একদিন বেশি খেয়ে ফেললে পরের দিন না খেয়ে থাকবেন না।','শাকসবজি ও ফল থেকে ফাইবার নেওয়ার চেষ্টা করুন।','ওজন প্রতিদিন ওঠানামা করতে পারে, দীর্ঘমেয়াদি প্রবণতা দেখুন।'];
+$('#tipBtn').onclick=()=>{$('#dailyTip').textContent='💡 '+tips[new Date().getDay()]};
+// Keyboard shortcut: press / to jump to food search
+window.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('#foodSearch').focus()}if(e.key==='Escape')$('#modal').classList.remove('show')});
+
+window.addEventListener('resize',()=>drawChart([...state.weights].sort((a,b)=>a.date.localeCompare(b.date))));
+load();if(state.theme==='dark')document.body.classList.add('dark');$('#themeBtn').textContent=state.theme==='dark'?'☀':'☾';render();
+</script>
+</body>
+</html>
